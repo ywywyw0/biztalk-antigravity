@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>업무 말투 변환기</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <main class="workbench">
+    <header class="workbench-header">
+      <h1>업무 말투 변환기</h1>
+      <p class="subtitle">전달할 내용을 적고 받을 대상을 고르면 상황에 맞는 업무 말투로 다듬어 줍니다.</p>
+    </header>
+
+    <section class="panel" aria-label="말투 변환 입력">
+      <div class="field-group">
+        <span class="field-label" id="audienceLabel">받는 사람</span>
+        <div class="audience-grid" role="group" aria-labelledby="audienceLabel">
+          <button type="button" class="target-btn active" data-target="boss" aria-pressed="true">상사 / 임원</button>
+          <button type="button" class="target-btn" data-target="colleague" aria-pressed="false">타팀 동료</button>
+          <button type="button" class="target-btn" data-target="client" aria-pressed="false">고객 / 외부</button>
+          <button type="button" class="target-btn" data-target="team" aria-pressed="false">팀 내 동료</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="inputText">전달하고 싶은 내용</label>
+        <textarea
+          id="inputText"
+          rows="5"
+          placeholder="예: 내일까지 보고서 제출 어려울 것 같음"
+        ></textarea>
+      </div>
+
+      <div class="action-row">
+        <div id="loadingStatus" class="loading-status" hidden aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>말투를 변환하고 있습니다...</span>
+        </div>
+        <button type="button" id="convertBtn" class="primary-btn">변환하기</button>
+      </div>
+    </section>
+
+    <section class="panel result-panel" aria-label="변환 결과">
+      <div class="field-group">
+        <label class="field-label" for="outputText">변환된 메시지</label>
+        <textarea
+          id="outputText"
+          rows="6"
+          readonly
+          placeholder="변환하기를 누르면 여기에 결과가 표시됩니다."
+        ></textarea>
+      </div>
+
+      <div class="result-footer">
+        <p id="statusMessage" class="status-message" role="status" aria-live="polite"></p>
+        <button type="button" id="copyBtn" class="secondary-btn" disabled>결과 복사하기</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
